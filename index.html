@@ -23,7 +23,7 @@ html.fx-hold body>*:not(#fxpt){visibility:hidden}
 @keyframes fxFaceOut{to{opacity:0;transform:translateY(-10px) scale(.8)}}
 @media (prefers-reduced-motion:reduce){#fxpt{display:none}}</style><script id="fx-early">try{if(location.hash.indexOf('#casa=')===0){var pw=decodeURIComponent(location.hash.slice(6)).trim();if(pw){localStorage.setItem('casa-pw',pw);sessionStorage.setItem('fx-collegato','1')}history.replaceState(null,'',location.pathname+location.search)}}catch(e){}try{if(sessionStorage.getItem('fxpt')==='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx-hold')}catch(e){}</script><meta name="theme-color" content="#15302A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Famiglia"><link rel="icon" type="image/png" sizes="64x64" href="icone/casa-64.png"><link rel="apple-touch-icon" sizes="180x180" href="icone/casa-180.png"><link rel="manifest" href="manifest.webmanifest">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="build" content="20261116143917">
+<meta name="build" content="20261130162344">
 <script>
 // GitHub Pages fa tenere la pagina in cache 10 minuti: controlliamo se online c'è una versione più nuova e in tal caso ricarichiamo
 (function(){ try{
@@ -130,7 +130,7 @@ window.FB = (function(){
   firebase.initializeApp({apiKey:"AIzaSyAD0TsMbIYB0Zojaf7XTK4yJ35CE5B0jWA",authDomain:"spazio-di-casa.firebaseapp.com",projectId:"spazio-di-casa",storageBucket:"spazio-di-casa.firebasestorage.app",messagingSenderId:"657690056483",appId:"1:657690056483:web:99a698052a307738e0de96"});
   var auth=firebase.auth(), db=firebase.firestore();
   // SESSION: la sessione si cancella quando si chiude la scheda/il browser (richiesto 16/11/2026)
-  try{ auth.setPersistence(firebase.auth.Auth.Persistence.SESSION); }catch(e){}
+  try{ auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); }catch(e){}
   return {auth:auth, db:db, AUTORIZZATI:['goffredo.donofrio@gmail.com','carolina.lucchesini@gmail.com'], FieldValue:firebase.firestore.FieldValue, Provider:firebase.auth.GoogleAuthProvider};
 })();
 FB.utente = function(){ var u=FB.auth.currentUser; return (u && FB.AUTORIZZATI.indexOf(String((u.email||'')).toLowerCase())>=0) ? u : null; };
