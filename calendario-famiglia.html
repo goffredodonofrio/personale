@@ -23,7 +23,7 @@ html.fx-hold body>*:not(#fxpt){visibility:hidden}
 @keyframes fxFaceOut{to{opacity:0;transform:translateY(-10px) scale(.8)}}
 @media (prefers-reduced-motion:reduce){#fxpt{display:none}}</style><script id="fx-early">try{if(location.hash.indexOf('#casa=')===0){var pw=decodeURIComponent(location.hash.slice(6)).trim();if(pw){localStorage.setItem('casa-pw',pw);sessionStorage.setItem('fx-collegato','1')}history.replaceState(null,'',location.pathname+location.search)}}catch(e){}try{if(sessionStorage.getItem('fxpt')==='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx-hold')}catch(e){}</script><meta name="theme-color" content="#15302A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Famiglia"><link rel="icon" type="image/png" sizes="64x64" href="icone/casa-64.png"><link rel="apple-touch-icon" sizes="180x180" href="icone/casa-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
-<meta name="build" content="20261116143917">
+<meta name="build" content="20261130162344">
 <script>
 // GitHub Pages fa tenere la pagina in cache 10 minuti: controlliamo se online c'è una versione più nuova e in tal caso ricarichiamo
 (function(){ try{
@@ -275,7 +275,7 @@ code{font-family:var(--mono);font-size:.9em;background:var(--bg-1);padding:1px 5
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="20261116143917">
+<meta name="build" content="20261130162344">
 <script>
 // GitHub Pages fa tenere la pagina in cache 10 minuti: controlliamo se online c'è una versione più nuova e in tal caso ricarichiamo
 (function(){ try{
@@ -691,6 +691,14 @@ summary::after{font-family:var(--sans);font-weight:500}
 /* ricorrenti */
 .recrow input[type=text],.recrow select,.recrow input[type=time],.field input[type=text],.field input[type=password],.field input[type=time],.field select{border-radius:12px;border:1.5px solid rgba(31,42,38,.12);background:var(--paper);font-family:var(--sans);font-weight:600}
 #importTxt{font:500 16px/1.35 var(--sans);letter-spacing:0;text-transform:none;color:var(--text);padding:9px 12px;border-radius:12px;border:1.5px solid rgba(31,42,38,.12);background:var(--paper);resize:vertical;min-height:64px;width:100%}
+#dettaTxt{font:500 16px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--text);padding:10px 12px;border-radius:12px;border:1.5px solid rgba(31,42,38,.12);background:var(--paper);resize:vertical;min-height:120px;width:100%}
+.detta-aiuto{font-size:13.5px;color:var(--muted);line-height:1.5;margin:.2em 0 .7em}
+.detta-sett{font-size:13.5px;color:var(--text);margin:.5em 0}
+.detta-prev{margin:.4em 0 .2em;max-height:42vh;overflow:auto;border:1px solid rgba(31,42,38,.1);border-radius:12px;padding:6px 10px;background:var(--paper)}
+.detta-prev h4{margin:.2em 0 .5em}
+.pday{padding:7px 2px;border-bottom:1px solid rgba(31,42,38,.08);font:500 14.5px/1.4 var(--sans)}
+.pday:last-child{border-bottom:0}
+.pnota{color:var(--muted);font-style:italic}
 .days7 button{border-radius:999px;font-family:var(--sans);font-weight:800}
 .days7 button.on{background:#2E5E4E;color:#F4EEDC}
 .recrow .icsel button.on{background:#E3EFE8;color:#2E5E4E;border-color:transparent}
@@ -923,6 +931,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <button class="iconbtn" id="next" aria-label="Settimana successiva">›</button>
     </div>
     <button class="btn ghost" id="thisweek">Questa settimana</button>
+    <button class="btn" id="dettaBtn" title="Scrivi la settimana a parole">✍️ Scrivi la settimana</button>
     <span class="spacer"></span>
     <div class="times">
       <label>Uscita Edoardo <input type="time" id="tEdo"></label>
@@ -992,6 +1001,24 @@ document.addEventListener('DOMContentLoaded',function(){
   <button type="button" id="loginBtn" style="display:inline-flex;align-items:center;gap:10px;background:#F4EEDC;color:#15302A;border:0;border-radius:14px;padding:13px 22px;font:700 16px 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer;min-height:48px">Entra con Google</button>
   <div id="loginMsg" style="min-height:1.2em;font-size:13.5px;opacity:.92;max-width:300px"></div>
 </div>
+<dialog id="dettaDlg">
+  <form method="dialog">
+    <h3>Scrivi la settimana</h3>
+    <p class="detta-aiuto">Scrivi come viene, un giorno per riga. Chi <b>porta</b> la mattina, chi <b>prende</b> il pomeriggio.<br>
+      Es.: «<b>lunedì: Goffredo porta, Carolina prende</b>» · «<b>martedì caro + caro</b>» (prima porta, poi prende) · «<b>mercoledì nonni ritirano</b>» · note libere come «<b>venerdì alpignano</b>».</p>
+    <label class="field">La settimana<textarea id="dettaTxt" rows="8" placeholder="lunedì: Goffredo porta, Carolina prende&#10;martedì: Carolina porta, nonni prendono&#10;mercoledì caro + caro&#10;…" autocomplete="off" spellcheck="false"></textarea></label>
+    <p class="detta-sett">Va sulla settimana <b id="dettaSett">—</b>. <small>Una settimana per volta: per un’altra chiudi, spostati con ‹ › e riscrivi.</small></p>
+    <div class="detta-prev" id="dettaPrev" hidden></div>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="dettaCancel">Chiudi</button>
+      <div class="right">
+        <button type="button" class="btn" id="dettaLeggi">Leggi</button>
+        <button type="button" class="btn primary" id="dettaScrivi" disabled>Scrivi nel calendario</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="ghDlg">
   <form method="dialog" id="ghForm">
     <h3>Impostazioni</h3>
@@ -1099,7 +1126,7 @@ document.addEventListener('DOMContentLoaded',function(){
     });
     var auth = firebase.auth(), db = firebase.firestore();
     // SESSION: la sessione si cancella alla chiusura della scheda/del browser (richiesto 16/11/2026)
-    try{ auth.setPersistence(firebase.auth.Auth.Persistence.SESSION); }catch(e){}
+    try{ auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); }catch(e){}
     return { auth: auth, db: db, doc: db.collection('calendario').doc('stato'),
              FieldValue: firebase.firestore.FieldValue, Provider: firebase.auth.GoogleAuthProvider };
   })();
@@ -2054,7 +2081,10 @@ document.addEventListener('DOMContentLoaded',function(){
   // (o si aggiornano, stesso id), la nota si accoda. Poi salva come una modifica fatta a mano (con la password di questo dispositivo).
   function importaSettimana(testo){
     const i = testo.indexOf('{'); if(i < 0) throw new Error('blocco non riconosciuto');
-    const weeks = (JSON.parse(testo.slice(i)) || {}).weeks || {}; let giorni = 0, primo = null;
+    return mergeSettimane((JSON.parse(testo.slice(i)) || {}).weeks || {});
+  }
+  function mergeSettimane(weeks){
+    let giorni = 0, primo = null;
     for(const wk in weeks){
       if(!/^\d{4}-\d{2}-\d{2}$/.test(wk)) continue;
       const w = week(wk, true), W0 = weeks[wk] || {};
@@ -2073,6 +2103,72 @@ document.addEventListener('DOMContentLoaded',function(){
     state = normalize(state);
     return {giorni, primo};
   }
+  // ---------- "Scrivi la settimana a parole" (30/11/2026): testo naturale -> turni, con anteprima ----------
+  const NOMI_G = ['lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica'];
+  const DAYRE = /luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica|lun|mar|mer|gio|ven|sab|dom/gi;
+  const noAcc = x => x.normalize('NFD').replace(/[̀-ͯ]/g,'');
+  function dowDi(t){ t=noAcc(t.toLowerCase());
+    if(/^luned|^lun/.test(t))return 0; if(/^marted|^mar/.test(t))return 1; if(/^mercoled|^mer/.test(t))return 2;
+    if(/^gioved|^gio/.test(t))return 3; if(/^venerd|^ven/.test(t))return 4; if(/^sabato|^sab/.test(t))return 5;
+    if(/^domenica|^dom/.test(t))return 6; return -1; }
+  const ALIAS = {gof:['gof','gogo','goffredo','papa','babbo'],caro:['caro','carolina','mamma'],baby:['baby','babysitter','tata','babysit'],lidia:['lidia'],franco:['franco']};
+  function idPersona(t){ t=noAcc(t.toLowerCase()).replace(/[^a-z]/g,''); if(!t)return null;
+    if(['nonni','nonno','nonna','nonn'].includes(t))return '__nonni';
+    for(const id in ALIAS)for(const a of ALIAS[id]){ if(t===a||(a.length>=3&&t.startsWith(a)))return id; } return null; }
+  const espN = id => id==='__nonni'?['lidia','franco']:[id];
+  const PORTAW=['porta','portano','porto','accompagna','accompagnano','mattina','mattino'];
+  const PRENDEW=['prende','prendono','prendo','ritira','ritirano','ritiro','recupera','recuperano','riprende','riprendono'];
+  function ruoloW(t){ t=noAcc(t.toLowerCase()).replace(/[^a-z]/g,''); if(PORTAW.includes(t))return 'm'; if(PRENDEW.includes(t))return 'p'; return null; }
+  function leggiSettimana(testo, mondayIso){
+    const PM=mondayIso.split('-').map(Number), start=mondayOf(new Date(PM[0],PM[1]-1,PM[2]));
+    const blocchi=[]; let cur=null;
+    for(const raw of String(testo||'').split(/\r?\n/)){
+      const line=raw.trim(); if(!line) continue;
+      const head=line.match(/^((?:(?:luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica|lun|mar|mer|gio|ven|sab|dom)(?![a-zàèéìòù])[\s,]*(?:e\s+)?)+)/i);
+      if(head){ const dows=[]; for(const w of (head[1].match(DAYRE)||[])){ const d=dowDi(w); if(d>=0&&!dows.includes(d))dows.push(d); }
+        if(dows.length){ const rest=line.slice(head[1].length).replace(/^[:>\-–\s.]+/,''); cur={dows,corpo:rest?[rest]:[]}; blocchi.push(cur); continue; } }
+      if(cur)cur.corpo.push(line);
+    }
+    const days={};
+    for(const b of blocchi){ const corpo=b.corpo.join(' ; '); let m=null,p=null; const note=[];
+      for(let cl of corpo.split(/[;,>]|(?:\be\b)/i).map(x=>x.trim()).filter(Boolean)){
+        if(cl.includes('+')){ const pr=cl.split('+').map(x=>idPersona(x.trim())); if(pr[0])m=(m||[]).concat(espN(pr[0])); if(pr[1])p=(p||[]).concat(espN(pr[1])); continue; }
+        let pid=null,r=null; const resto=[];
+        for(const w of cl.split(/\s+/)){ const id=idPersona(w),rr=ruoloW(w); if(id&&!pid)pid=id; else if(rr&&!r)r=rr; else resto.push(w); }
+        if(pid&&r){ if(r==='m')m=(m||[]).concat(espN(pid)); else p=(p||[]).concat(espN(pid)); if(resto.length)note.push(resto.join(' ')); }
+        else if(pid){ if(!m&&!p){m=espN(pid);p=espN(pid);} else { if(!m)m=espN(pid); else if(!p)p=espN(pid);} if(resto.length)note.push(resto.join(' ')); }
+        else note.push(cl); }
+      const nota=note.join(' · ').replace(/\s+/g,' ').trim();
+      for(const dow of b.dows){ const dIso=iso(addDays(start,dow)); const d=days[dIso]=days[dIso]||{};
+        if(m){(d.r=d.r||{}).m={who:{by:Array.from(new Set(m)),with:['edo','bia']}};}
+        if(p){(d.r=d.r||{}).p={who:{by:Array.from(new Set(p)),with:['edo','bia']}};}
+        if(nota)d.note=d.note?d.note+' · '+nota:nota; } }
+    return days;
+  }
+  const nomiDa = by => (by||[]).map(id=>(pp(id)||{}).name||id).join(' e ');
+  const dettaDlg=document.getElementById('dettaDlg'), dettaTxt=document.getElementById('dettaTxt'),
+        dettaPrev=document.getElementById('dettaPrev'), dettaScrivi=document.getElementById('dettaScrivi'), dettaSett=document.getElementById('dettaSett');
+  let dettaWk=null, dettaDays=null;
+  function apriDetta(){ dettaWk=weekKey; dettaSett.textContent=(document.getElementById('weektext')||{}).textContent||weekKey; dettaPrev.hidden=true; dettaPrev.innerHTML=''; dettaScrivi.disabled=true; dettaDays=null; dettaDlg.showModal(); dettaTxt.focus(); }
+  function leggiDetta(){
+    dettaDays=leggiSettimana(dettaTxt.value, dettaWk);
+    const gg=Object.keys(dettaDays).sort();
+    dettaPrev.hidden=false;
+    if(!gg.length){ dettaPrev.innerHTML='<p class="vuoto">Non ho riconosciuto nessun giorno. Metti il nome del giorno a inizio riga (es. «lunedì: …»).</p>'; dettaScrivi.disabled=true; return; }
+    dettaPrev.innerHTML='<h4>Anteprima</h4>'+gg.map(dIso=>{ const d=dettaDays[dIso], g=parse(dIso), nome=NOMI_G[(g.getDay()+6)%7];
+      const mm=d.r&&d.r.m?('porta '+nomiDa(d.r.m.who.by)):'', pp2=d.r&&d.r.p?('prende '+nomiDa(d.r.p.who.by)):'';
+      const parti=[mm,pp2].filter(Boolean).join(' · ')||'<i>solo nota</i>';
+      return '<div class="pday"><b>'+nome+' '+g.getDate()+'/'+(g.getMonth()+1)+'</b> — '+parti+(d.note?' <span class="pnota">'+esc(d.note)+'</span>':'')+'</div>'; }).join('');
+    dettaScrivi.disabled=false;
+  }
+  document.getElementById('dettaBtn').addEventListener('click', apriDetta);
+  document.getElementById('dettaLeggi').addEventListener('click', leggiDetta);
+  document.getElementById('dettaCancel').addEventListener('click', ()=>dettaDlg.close());
+  dettaScrivi.addEventListener('click', ()=>{
+    if(!dettaDays) leggiDetta(); if(!dettaDays||!Object.keys(dettaDays).length) return;
+    try{ const r=mergeSettimane({[dettaWk]:{days:dettaDays}}); dettaDlg.close(); dettaTxt.value=''; dettaDays=null; vai(r.primo); markDirty(); flash('Scritti '+r.giorni+' giorni'); }
+    catch(err){ dettaPrev.innerHTML+='<p class="vuoto">Problema nello scrivere: '+esc(String((err&&err.message)||err))+'</p>'; }
+  });
   document.getElementById('importBtn').addEventListener('click', () => {
     const ta = document.getElementById('importTxt'), msg = document.getElementById('importMsg');
     try{
