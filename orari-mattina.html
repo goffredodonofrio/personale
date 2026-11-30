@@ -83,7 +83,7 @@ window.FB = (function(){
   firebase.initializeApp({apiKey:"AIzaSyAD0TsMbIYB0Zojaf7XTK4yJ35CE5B0jWA",authDomain:"spazio-di-casa.firebaseapp.com",projectId:"spazio-di-casa",storageBucket:"spazio-di-casa.firebasestorage.app",messagingSenderId:"657690056483",appId:"1:657690056483:web:99a698052a307738e0de96"});
   var auth=firebase.auth(), db=firebase.firestore();
   // SESSION: la sessione si cancella quando si chiude la scheda/il browser (richiesto 16/11/2026)
-  try{ auth.setPersistence(firebase.auth.Auth.Persistence.SESSION); }catch(e){}
+  try{ auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); }catch(e){}
   return {auth:auth, db:db, AUTORIZZATI:['goffredo.donofrio@gmail.com','carolina.lucchesini@gmail.com'], FieldValue:firebase.firestore.FieldValue, Provider:firebase.auth.GoogleAuthProvider};
 })();
 FB.utente = function(){ var u=FB.auth.currentUser; return (u && FB.AUTORIZZATI.indexOf(String((u.email||'')).toLowerCase())>=0) ? u : null; };
